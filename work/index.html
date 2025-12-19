@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Dünyanın En İyisi?</title>
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:Arial, sans-serif;
+}
+
+/* ARKA PLAN */
+#bg{
+  position:fixed;
+  inset:0;
+  background:url("photo.jpg") center/cover no-repeat;
+  z-index:-1;
+}
+
+/* BUTON */
+#centerBtn{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0.8);
+  padding:40px 70px;
+  font-size:32px;
+  color:white;
+  background:rgba(0,0,0,0.85);
+  border:4px solid red;
+  border-radius:20px;
+  cursor:pointer;
+  opacity:0;
+  animation:fadeIn 3s forwards, rgb 2s linear infinite;
+  z-index:2;
+}
+
+/* BUTON GİRİŞ */
+@keyframes fadeIn{
+  from{opacity:0; transform:translate(-50%,-50%) scale(0.6);}
+  to{opacity:1; transform:translate(-50%,-50%) scale(1);}
+}
+
+/* RGB */
+@keyframes rgb{
+  0%{border-color:red; box-shadow:0 0 25px red;}
+  33%{border-color:lime; box-shadow:0 0 25px lime;}
+  66%{border-color:blue; box-shadow:0 0 25px blue;}
+  100%{border-color:red; box-shadow:0 0 25px red;}
+}
+
+/* BUTON DAĞILMA */
+.break{
+  animation:break 1.2s forwards;
+}
+
+@keyframes break{
+  to{
+    transform:translate(-50%,-50%) scale(3) rotate(20deg);
+    opacity:0;
+  }
+}
+
+/* SAHNE */
+#scene{
+  position:absolute;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  font-size:60px;
+  background:rgba(0,0,0,0.7);
+  z-index:3;
+}
+
+/* YAZI GİRİŞ */
+.textIn{
+  animation:textIn 1s ease forwards;
+}
+
+@keyframes textIn{
+  from{opacity:0; transform:scale(0.7);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* FLASH */
+.flash{
+  animation:flash 0.2s alternate 8;
+}
+
+@keyframes flash{
+  from{background:black;}
+  to{background:white;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+
+<button id="centerBtn">
+Dünyanın en iyi LoL oyuncusu kim bilmek ister misin?
+</button>
+
+<div id="scene"></div>
+
+<audio id="six" src="sixseven.mp3"></audio>
+<audio id="ee" src="ee.mp3"></audio>
+<audio id="gun" src="gun.mp3"></audio>
+<audio id="thunder" src="thunder.mp3"></audio>
+
+<script>
+const btn = document.getElementById("centerBtn");
+const scene = document.getElementById("scene");
+
+btn.addEventListener("click", async () => {
+  document.getElementById("six").play();
+  btn.classList.add("break");
+
+  setTimeout(()=>{
+    btn.remove();
+    scene.style.display="flex";
+    document.getElementById("ee").play();
+    startStory();
+  },1200);
+});
+
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+async function showText(text, time){
+  scene.innerHTML = `<div class="textIn">${text}</div>`;
+  await sleep(time);
+  scene.innerHTML = "";
+}
+
+async function startStory(){
+  await sleep(800);
+
+  scene.classList.add("flash");
+  document.getElementById("thunder").play();
+  await sleep(1200);
+  scene.classList.remove("flash");
+
+  await showText("done done",2000);
+  await showText("topraksama",2000);
+
+  document.getElementById("thunder").play();
+  await sleep(800);
+
+  await showText("T1STEALER?",3000);
+  await showText("TUNA BEY",3000);
+  await showText("ZEITNOT GNG?",3000);
+  await showText("UHH",2000);
+
+  document.getElementById("gun").play();
+  await showText("EMİR",2500);
+
+  await showText("bu nasıl support",3000);
+  await showText("ZDFK",2000);
+  await showText("ARENA BAĞIMLISI",4000);
+  await showText("OGUZ",3000);
+
+  window.open("https://www.youtube.com/watch?v=5clR_JZdZ-k","_blank");
+}
+</script>
+
+</body>
+</html>
